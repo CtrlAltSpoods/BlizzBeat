@@ -5,8 +5,8 @@
 # Cross-compiled on the build machine (no emulation) into a single binary for the target platform.
 FROM --platform=$BUILDPLATFORM denoland/deno:latest AS ytcipher
 ARG TARGETARCH
-ARG YTCIPHER_COMMIT=1e1fd8e2f34ca90cf23545be72e46307bd3d3d2a
-ARG EJS_COMMIT=cd4e87f52e87ab6d8b318fd3a817adda6fafa8dc
+ARG YTCIPHER_COMMIT=91d55a24fafd83fa85f72dfe6914626b05f799f6
+ARG EJS_COMMIT=c47fb1b54215afa4f6a3d557ad65bb724022f6ba
 RUN apt-get update && apt-get install -y --no-install-recommends git ca-certificates && rm -rf /var/lib/apt/lists/*
 WORKDIR /src
 RUN git init -q . && git remote add origin https://github.com/kikkia/yt-cipher.git \
