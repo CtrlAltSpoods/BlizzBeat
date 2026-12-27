@@ -57,7 +57,10 @@ jobs:
           git commit -am "chore(deps): ${{ steps.bump.outputs.summary }}"
           git push origin HEAD:main
 
+      # Runs even if the candidate failed: main is untouched then, and the weekly rebuild still
+      # picks up base-image security fixes.
       - name: Rebuild and publish the image
+        if: ${{ !cancelled() }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh workflow run docker.yml --ref main

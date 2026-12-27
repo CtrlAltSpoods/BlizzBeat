@@ -7,13 +7,16 @@ FROM --platform=$BUILDPLATFORM denoland/deno:latest AS ytcipher
 ARG TARGETARCH
 ARG YTCIPHER_COMMIT=91d55a24fafd83fa85f72dfe6914626b05f799f6
 ARG EJS_COMMIT=c47fb1b54215afa4f6a3d557ad65bb724022f6ba
+ARG EJS_REPO=https://github.com/yt-dlp/ejs.git
 RUN apt-get update && apt-get install -y --no-install-recommends git ca-certificates && rm -rf /var/lib/apt/lists/*
 WORKDIR /src
+# Older yt-cipher versions patch EJS with a script; newer ones resolve its imports from package.json.
 RUN git init -q . && git remote add origin https://github.com/kikkia/yt-cipher.git \
  && git fetch -q --depth 1 origin "$YTCIPHER_COMMIT" && git checkout -q FETCH_HEAD \
- && git init -q ejs && cd ejs && git remote add origin https://github.com/yt-dlp/ejs.git \
+ && git init -q ejs && cd ejs && git remote add origin "$EJS_REPO" \
  && git fetch -q --depth 1 origin "$EJS_COMMIT" && git checkout -q --detach FETCH_HEAD && cd .. \
- && deno run --allow-read --allow-write ./scripts/patch-ejs.ts \
+ && if [ -f scripts/patch-ejs.ts ]; then deno run --allow-read --allow-write ./scripts/patch-ejs.ts; fi \
+ && if [ -f package.json ]; then deno install; fi \
  && rm -rf ejs/.git ejs/node_modules
 RUN case "$TARGETARCH" in arm64) target=aarch64-unknown-linux-gnu ;; *) target=x86_64-unknown-linux-gnu ;; esac \
  && deno compile --no-check --target "$target" --output /out/server \

@@ -87,7 +87,9 @@ const changes = [];
     const theirs = await (await fetch(`https://raw.githubusercontent.com/kikkia/yt-cipher/${head}/Dockerfile`)).text();
     const ejs = /^ARG EJS_COMMIT=(\S+)/m.exec(theirs)?.[1];
     setArg('YTCIPHER_COMMIT', head);
+    const ejsRepo = /^ARG EJS_REPO=(\S+)/m.exec(theirs)?.[1];
     if (ejs) setArg('EJS_COMMIT', ejs);
+    if (ejsRepo) setArg('EJS_REPO', ejsRepo);
     changes.push(`yt-cipher ${current.slice(0, 7)} → ${head.slice(0, 7)}`);
   }
 }
