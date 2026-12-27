@@ -5,9 +5,9 @@
 # Cross-compiled on the build machine (no emulation) into a single binary for the target platform.
 FROM --platform=$BUILDPLATFORM denoland/deno:latest AS ytcipher
 ARG TARGETARCH
-ARG YTCIPHER_COMMIT=91d55a24fafd83fa85f72dfe6914626b05f799f6
-ARG EJS_COMMIT=c47fb1b54215afa4f6a3d557ad65bb724022f6ba
-ARG EJS_REPO=https://github.com/yt-dlp/ejs.git
+ARG YTCIPHER_COMMIT=6bf9785700f677535f5dc11d7a88965e5fe83b45
+ARG EJS_COMMIT=5c66ee48f345b8b47d6ecb26c578e38386fed27f
+ARG EJS_REPO=https://github.com/kikkia/ejs.git
 RUN apt-get update && apt-get install -y --no-install-recommends git ca-certificates && rm -rf /var/lib/apt/lists/*
 WORKDIR /src
 # Older yt-cipher versions patch EJS with a script; newer ones resolve its imports from package.json.
@@ -29,7 +29,7 @@ FROM denoland/deno:bin AS deno
 # --- Blizzbeat ------------------------------------------------------------------------------------
 FROM node:22-bookworm-slim
 
-ARG LAVALINK_VERSION=4.2.2
+ARG LAVALINK_VERSION=4.3.0
 
 ENV NODE_ENV=production \
     DATA_DIR=/data \
